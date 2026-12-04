@@ -1,4 +1,4 @@
-name: CI Pipeline - Task 1
+name: CI Pipeline
 
 on:
   push:
@@ -7,33 +7,31 @@ on:
     branches: [ main ]
 
 jobs:
-  # Starting state: runs sequentially without dependency caching and hits a failing step
-  # that you will diagnose, fix, and optimize on camera.
   ci-workflow:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "20"
 
-      - name: Install dependencies (uncached baseline)
-        run: npm ci
+      - name: Install dependencies
+        run: npm install
 
-      - name: Run linter (intentionally broken script in starting input)
-        run: npm run lint:check
+      - name: Run linter
+        run: npm run lint
 
       - name: Run unit tests
-        run: npm test -- --ci
+        run: npm test
 
       - name: Build application bundle
         run: npm run build
 
       - name: Upload build artifact for next chain task
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: build-artifact
           path: dist/
