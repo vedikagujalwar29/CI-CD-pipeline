@@ -1,0 +1,11 @@
+{
+  "name": "sample-ci-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample repository for CI workflow diagnostics and optimization",
+  "scripts": {
+    "lint": "node -e \"console.log('Lint check passed');\"",
+    "test": "node --test",
+    "build": "node -e \"const fs = require('fs'); fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/build-info.txt', 'ok\\n'); console.log('Build complete');\""
+  }
+}
